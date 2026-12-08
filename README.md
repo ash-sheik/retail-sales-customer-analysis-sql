@@ -66,6 +66,10 @@ These are demonstration thresholds for this sample project, not validated busine
 - Conditional categorisation using \`CASE\`
 - KPI calculations and business-oriented query design
 
+## Project Documentation
+
+- [Retail Sales SQL Project Report (PDF)](documentation/SQL_Retail_sales_Ashiba.pdf) — supporting report covering the project objective, SQL analysis and findings.
+
 ## Repository Contents
 
 - \`retail_sales_analysis.sql\` — database schema, fictional seed data and analysis queries.
