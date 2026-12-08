@@ -1,60 +1,88 @@
 # Retail Sales Performance & Customer Analysis
 
-A MySQL project exploring retail sales performance, customer purchasing behaviour, product and category performance, geographic patterns and payment activity.
+**Tools:** MySQL · SQL · MySQL Workbench
+
+A SQL portfolio project exploring retail sales performance, customer purchasing behaviour, product and category performance, geographic patterns and payment activity.
+
+The project uses a relational database with five connected tables and a small synthetic dataset. It demonstrates how SQL can be used to answer practical business questions and prepare sales and customer performance summaries.
+
+> **Dataset note:** The included customer, product, order and payment records are fictional demonstration data. The results are illustrative and should not be presented as findings from a real company.
 
 ## Business Questions
 
-- What are total revenue, order volume and average order value?
+- What are total revenue, order volume, total customers and average order value?
 - How does revenue change month by month?
 - Which products and categories contribute the most sales?
-- Which customers spend the most?
+- Which customers have the highest recorded spend?
 - How does sales performance vary by state?
-- Which payment methods account for the most transactions?
+- Which payment methods account for the most transactions and payment value?
 - Which customers have not placed an order?
-- How can customers be segmented by total spend?
+- How can customers be grouped by total spend?
 
-## Data Model
+## Database Design
 
-The SQL script creates a relational database with five tables:
+The SQL script creates five relational tables:
 
 | Table | Purpose |
 |---|---|
-| `customers` | Customer profile and location |
-| `categories` | Product category lookup |
-| `products` | Product and price information |
-| `orders` | Customer purchases and order amounts |
-| `payments` | Payment dates, methods, status and amounts |
+| \`customers\` | Customer profile and location details |
+| \`categories\` | Product category lookup |
+| \`products\` | Product, category and unit-price information |
+| \`orders\` | Customer purchases, dates, quantities and order amounts |
+| \`payments\` | Payment dates, methods, statuses and amounts |
 
-Primary and foreign key constraints connect products to categories, orders to customers and products, and payments to orders.
+Primary keys identify records. Foreign keys connect products to categories, orders to customers and products, and payments to orders.
+
+## Analysis and KPIs
+
+| Analysis area | What the SQL queries examine |
+|---|---|
+| Sales overview | Total revenue, number of orders, customer count and average order value |
+| Monthly performance | Monthly order count and revenue |
+| Product performance | Units sold and revenue by product |
+| Category performance | Units sold, orders and revenue by category |
+| Customer behaviour | Orders, items purchased and total spend by customer |
+| Geographic performance | Orders, customers and revenue by state |
+| Payment analysis | Transaction count and payment amount by payment method |
+| Inactive customers | Customers without matching order records |
+| Customer segmentation | Spend-based High Value, Medium Value and Low Value groups |
+
+The spend-based segmentation thresholds are defined in the SQL query as:
+- High Value: total spend of at least 50,000
+- Medium Value: total spend of at least 20,000 and below 50,000
+- Low Value: total spend below 20,000
+
+These are demonstration thresholds for this sample project, not validated business rules.
 
 ## SQL Concepts Demonstrated
 
 - Database and table creation
-- Primary and foreign keys
-- Multi-table `JOIN` operations
-- Aggregations with `SUM`, `COUNT` and `AVG`
-- `GROUP BY` and `ORDER BY`
-- Date grouping with `DATE_FORMAT`
-- `LEFT JOIN` for inactive-customer identification
-- `CASE` expressions for customer segmentation
-- Revenue, order and customer KPIs
+- Primary keys and foreign keys
+- Multi-table \`INNER JOIN\` operations
+- \`LEFT JOIN\` for identifying customers without orders
+- Aggregations using \`SUM\`, \`COUNT\` and \`AVG\`
+- \`GROUP BY\` and \`ORDER BY\`
+- Monthly grouping with \`DATE_FORMAT\`
+- Conditional categorisation using \`CASE\`
+- KPI calculations and business-oriented query design
 
 ## Repository Contents
 
-- `retail_sales_analysis.sql` — database schema and analysis queries.
+- \`retail_sales_analysis.sql\` — database schema, fictional seed data and analysis queries.
 
 ## Run the Project
 
 1. Install MySQL Server and MySQL Workbench.
-2. Open `retail_sales_analysis.sql` in MySQL Workbench.
-3. Execute the script from the beginning to create the database, tables, relationships and queries.
-4. Review the result sets for each business question.
+2. Open \`retail_sales_analysis.sql\` in MySQL Workbench.
+3. Execute the script from the beginning to create the database, tables, relationships, sample records and queries.
+4. Review each result set and relate it to the business question in the SQL comments.
 
-The SQL script includes a small synthetic dataset (fictional customers, products, orders and payments), so the analysis queries can be executed end-to-end immediately. The sample records are for demonstration only and do not represent real customers or business activity.
+## Interpretation and Limitations
 
-## Notes
-
-This repository contains the schema, synthetic seed data and analysis queries in one script. The sample figures are illustrative, not real business findings. A next improvement would be adding a data dictionary and query-result screenshots.
+- The sample dataset is intentionally small and synthetic.
+- Revenue and customer-segment outputs are examples for demonstrating SQL, not real business performance.
+- The segmentation thresholds should be reviewed and adapted before applying this approach to an actual business.
+- A future improvement would be to add a data dictionary, refreshed query-result screenshots and a documented real-world dataset source if one is used.
 
 ## Author
 
